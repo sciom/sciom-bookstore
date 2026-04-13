@@ -22,7 +22,7 @@ export const useCartStore = defineStore('cart', () => {
     items.value.reduce((total, item) => total + item.price * item.quantity, 0)
   )
 
-  const tax = computed(() => subtotal.value * 0.1) // 10% tax
+  const tax = computed(() => subtotal.value * 0.05) // 5% VAT (Croatia reduced rate for books)
 
   const shipping = computed(() => (subtotal.value > 50 ? 0 : 5)) // Free shipping over 50 EUR
 

@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 from .config import settings
 from .utils.database import connect_to_mongo, close_mongo_connection
-from .routes import auth, books, users
+from .routes import auth, books, users, courses, enrollments, admin, orders, events
 
 API_PREFIX = "/api"
 
@@ -19,8 +19,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="SCIOM Bookstore API",
-    description="API for sciombooks.ai bookstore application",
+    title="SCIOM Learning Center API",
+    description="API for SCIOM Learning Center - Books, Courses, and Events",
     version="1.0.0",
     lifespan=lifespan
 )
@@ -41,13 +41,18 @@ app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads"
 app.include_router(auth.router, prefix=API_PREFIX)
 app.include_router(books.router, prefix=API_PREFIX)
 app.include_router(users.router, prefix=API_PREFIX)
+app.include_router(courses.router, prefix=API_PREFIX)
+app.include_router(enrollments.router, prefix=API_PREFIX)
+app.include_router(orders.router, prefix=API_PREFIX)
+app.include_router(events.router, prefix=API_PREFIX)
+app.include_router(admin.router, prefix=API_PREFIX)
 
 
 @app.get("/")
 async def root():
     """Root endpoint."""
     return {
-        "message": "Welcome to SCIOM Bookstore API",
+        "message": "Welcome to SCIOM Learning Center API",
         "version": "1.0.0",
         "docs": "/docs"
     }

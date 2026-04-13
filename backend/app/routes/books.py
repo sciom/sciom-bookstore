@@ -3,7 +3,7 @@ from typing import List, Optional
 from bson import ObjectId
 from datetime import datetime
 from ..models.book import BookCreate, BookUpdate, BookResponse
-from ..middleware.auth_middleware import get_current_admin_user
+from ..middleware.auth_middleware import get_current_admin_user, get_current_order_manager_user
 from ..utils.database import get_database
 from ..services.storage_service import StorageService
 
@@ -250,3 +250,44 @@ async def upload_book_cover(
         )
     
     return {"cover_image": image_path}
+
+
+@router.patch("/{book_id}/stock")
+async def update_book_stock(
+    book_id: str,
+    stock: int,
+    current_user: dict = Depends(get_current_order_manager_user)
+):
+    """Update book stock (admin and order_manager only)."""
+    db = get_database()
+    books_collection = db.books
+    
+    if not ObjectId.is_valid(book_id):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid book ID"
+        )
+    
+    if stock < 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Stock cannot be negative"
+        )
+    
+    result = await books_collection.update_one(
+        {"_id": ObjectId(book_id)},
+        {"$set": {"stock": stock, "updated_at": datetime.utcnow()}}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Book not found"
+        )
+    
+    book = await books_collection.find_one({"_id": ObjectId(book_id)})
+    
+    return BookResponse(
+        id=str(book["_id"]),
+        **{k: v for k, v in book.items() if k != "_id"}
+    )

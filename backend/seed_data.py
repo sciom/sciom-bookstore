@@ -170,6 +170,130 @@ SAMPLE_BOOKS = [
     },
 ]
 
+# Sample courses data
+SAMPLE_COURSES = [
+    {
+        "title": "Python for Data Science",
+        "description": "Master Python programming for data analysis, visualization, and machine learning. This comprehensive course covers NumPy, Pandas, Matplotlib, and scikit-learn.",
+        "price": 149.99,
+        "currency": "EUR",
+        "category": "Data Science",
+        "instructor": "Dr. Sarah Chen",
+        "duration_hours": 40,
+        "level": "intermediate",
+        "language": "English",
+        "thumbnail": None,
+        "curriculum": [
+            {"title": "Introduction to Python", "description": "Basic syntax, variables, and data types", "duration_minutes": 120, "order": 0},
+            {"title": "NumPy Fundamentals", "description": "Arrays, operations, and broadcasting", "duration_minutes": 180, "order": 1},
+            {"title": "Data Manipulation with Pandas", "description": "DataFrames, filtering, and aggregation", "duration_minutes": 240, "order": 2},
+            {"title": "Data Visualization", "description": "Matplotlib and Seaborn for plotting", "duration_minutes": 180, "order": 3},
+            {"title": "Machine Learning Basics", "description": "Introduction to scikit-learn", "duration_minutes": 300, "order": 4},
+        ],
+        "rating_avg": 4.8,
+        "rating_count": 245,
+        "is_published": True,
+        "created_at": datetime.utcnow(),
+        "updated_at": datetime.utcnow(),
+    },
+    {
+        "title": "Web Development Bootcamp",
+        "description": "Learn full-stack web development from scratch. Build real projects using HTML, CSS, JavaScript, React, Node.js, and MongoDB.",
+        "price": 199.99,
+        "currency": "EUR",
+        "category": "Web Development",
+        "instructor": "Michael Rodriguez",
+        "duration_hours": 60,
+        "level": "beginner",
+        "language": "English",
+        "thumbnail": None,
+        "curriculum": [
+            {"title": "HTML & CSS Basics", "description": "Structure and styling web pages", "duration_minutes": 300, "order": 0},
+            {"title": "JavaScript Fundamentals", "description": "Variables, functions, DOM manipulation", "duration_minutes": 360, "order": 1},
+            {"title": "React Frontend", "description": "Components, state, and hooks", "duration_minutes": 480, "order": 2},
+            {"title": "Node.js Backend", "description": "Express, REST APIs, authentication", "duration_minutes": 420, "order": 3},
+            {"title": "MongoDB & Deployment", "description": "Database design and cloud deployment", "duration_minutes": 300, "order": 4},
+        ],
+        "rating_avg": 4.6,
+        "rating_count": 189,
+        "is_published": True,
+        "created_at": datetime.utcnow(),
+        "updated_at": datetime.utcnow(),
+    },
+    {
+        "title": "Advanced Machine Learning",
+        "description": "Deep dive into neural networks, deep learning, and advanced ML techniques using TensorFlow and PyTorch.",
+        "price": 249.99,
+        "currency": "EUR",
+        "category": "Machine Learning",
+        "instructor": "Prof. James Liu",
+        "duration_hours": 50,
+        "level": "advanced",
+        "language": "English",
+        "thumbnail": None,
+        "curriculum": [
+            {"title": "Neural Network Architecture", "description": "Perceptrons, activation functions, backpropagation", "duration_minutes": 360, "order": 0},
+            {"title": "Convolutional Neural Networks", "description": "Image classification and computer vision", "duration_minutes": 420, "order": 1},
+            {"title": "Recurrent Neural Networks", "description": "Sequence modeling and NLP", "duration_minutes": 360, "order": 2},
+            {"title": "Transformers & Attention", "description": "Modern NLP architectures", "duration_minutes": 300, "order": 3},
+            {"title": "Model Deployment", "description": "Production ML systems and MLOps", "duration_minutes": 240, "order": 4},
+        ],
+        "rating_avg": 4.9,
+        "rating_count": 98,
+        "is_published": True,
+        "created_at": datetime.utcnow(),
+        "updated_at": datetime.utcnow(),
+    },
+    {
+        "title": "Cloud Architecture with AWS",
+        "description": "Design and implement scalable cloud solutions using Amazon Web Services. Prepare for AWS Solutions Architect certification.",
+        "price": 179.99,
+        "currency": "EUR",
+        "category": "Cloud Computing",
+        "instructor": "Emma Williams",
+        "duration_hours": 35,
+        "level": "intermediate",
+        "language": "English",
+        "thumbnail": None,
+        "curriculum": [
+            {"title": "AWS Fundamentals", "description": "Core services: EC2, S3, VPC", "duration_minutes": 240, "order": 0},
+            {"title": "Databases on AWS", "description": "RDS, DynamoDB, ElastiCache", "duration_minutes": 180, "order": 1},
+            {"title": "Serverless Architecture", "description": "Lambda, API Gateway, Step Functions", "duration_minutes": 240, "order": 2},
+            {"title": "Security & IAM", "description": "Identity management and best practices", "duration_minutes": 180, "order": 3},
+            {"title": "Architecture Patterns", "description": "High availability and disaster recovery", "duration_minutes": 200, "order": 4},
+        ],
+        "rating_avg": 4.7,
+        "rating_count": 156,
+        "is_published": True,
+        "created_at": datetime.utcnow(),
+        "updated_at": datetime.utcnow(),
+    },
+    {
+        "title": "Agile Project Management",
+        "description": "Master Scrum, Kanban, and agile methodologies. Learn to lead high-performing software development teams.",
+        "price": 129.99,
+        "currency": "EUR",
+        "category": "Project Management",
+        "instructor": "David Thompson",
+        "duration_hours": 25,
+        "level": "beginner",
+        "language": "English",
+        "thumbnail": None,
+        "curriculum": [
+            {"title": "Agile Principles", "description": "Manifesto, values, and mindset", "duration_minutes": 120, "order": 0},
+            {"title": "Scrum Framework", "description": "Roles, events, and artifacts", "duration_minutes": 240, "order": 1},
+            {"title": "Kanban Method", "description": "Visual management and flow", "duration_minutes": 180, "order": 2},
+            {"title": "Sprint Planning & Execution", "description": "Estimation, velocity, and burndown", "duration_minutes": 200, "order": 3},
+            {"title": "Team Leadership", "description": "Facilitation and continuous improvement", "duration_minutes": 180, "order": 4},
+        ],
+        "rating_avg": 4.5,
+        "rating_count": 210,
+        "is_published": True,
+        "created_at": datetime.utcnow(),
+        "updated_at": datetime.utcnow(),
+    },
+]
+
 
 async def seed_database():
     """Seed the database with initial data"""
@@ -225,6 +349,28 @@ async def seed_database():
         else:
             print(f"✓ Test customer already exists: {customer_email}")
         
+        # Create order manager user
+        order_manager_email = "orders@sciombooks.ai"
+        existing_order_manager = await users_collection.find_one({"email": order_manager_email})
+        
+        if not existing_order_manager:
+            order_manager_user = {
+                "email": order_manager_email,
+                "first_name": "Order",
+                "last_name": "Manager",
+                "password_hash": pwd_context.hash("orders123"),
+                "role": "order_manager",
+                "address": None,
+                "oauth_provider": None,
+                "oauth_id": None,
+                "created_at": datetime.utcnow(),
+                "updated_at": datetime.utcnow(),
+            }
+            await users_collection.insert_one(order_manager_user)
+            print(f"✓ Order manager created: {order_manager_email} / orders123")
+        else:
+            print(f"✓ Order manager already exists: {order_manager_email}")
+        
         # Seed books
         print("\nSeeding books...")
         books_collection = db.books
@@ -244,17 +390,37 @@ async def seed_database():
             print("✓ All books already exist in database")
         else:
             print(f"\n✓ Successfully added {books_added} books")
-        
+
+        # Seed courses
+        print("\nSeeding courses...")
+        courses_collection = db.courses
+
+        courses_added = 0
+        for course in SAMPLE_COURSES:
+            existing_course = await courses_collection.find_one({"title": course["title"]})
+            if not existing_course:
+                await courses_collection.insert_one(course)
+                courses_added += 1
+                print(f"✓ Added: {course['title']}")
+
+        if courses_added == 0:
+            print("✓ All courses already exist in database")
+        else:
+            print(f"\n✓ Successfully added {courses_added} courses")
+
         # Show statistics
+        total_courses = await courses_collection.count_documents({})
         total_books = await books_collection.count_documents({})
         total_users = await users_collection.count_documents({})
         
         print(f"\n=== Database Statistics ===")
         print(f"Total books: {total_books}")
+        print(f"Total courses: {total_courses}")
         print(f"Total users: {total_users}")
         print(f"\n=== Test Accounts ===")
         print(f"Admin: admin@sciombooks.ai / admin123")
         print(f"Customer: customer@example.com / customer123")
+        print(f"Order Manager: orders@sciombooks.ai / orders123")
         
     except Exception as e:
         print(f"Error seeding database: {e}")

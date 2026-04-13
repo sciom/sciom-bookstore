@@ -2,7 +2,7 @@ import stripe
 from paypalrestsdk import Payment
 import paypalrestsdk
 from ..config import settings
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 # Initialize Stripe
 stripe.api_key = settings.STRIPE_SECRET_KEY
@@ -16,6 +16,28 @@ paypalrestsdk.configure({
 
 
 class PaymentService:
+    
+    @staticmethod
+    async def create_bank_transfer_payment(order_number: str, amount: float, currency: str = "EUR") -> Dict[str, Any]:
+        """Create bank transfer payment instructions."""
+        # Generate payment reference using order number
+        payment_reference = f"SCIOM-{order_number}"
+        
+        return {
+            "success": True,
+            "payment_method": "bank_transfer",
+            "payment_reference": payment_reference,
+            "bank_details": {
+                "account_name": "SCIOM d.o.o.",
+                "iban": "HR0000000000000000000",  # TODO: Replace with actual SCIOM company IBAN
+                "swift_bic": "XXXXXXXXX",  # TODO: Replace with actual SWIFT/BIC code
+                "bank_name": "[Bank Name]",  # TODO: Replace with actual bank name
+                "amount": amount,
+                "currency": currency,
+                "reference": payment_reference,
+                "processing_time": "1-3 business days after payment received"
+            }
+        }
     
     @staticmethod
     async def create_stripe_payment_intent(amount: float, currency: str = "eur") -> Dict[str, Any]:

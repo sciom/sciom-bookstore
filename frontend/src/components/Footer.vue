@@ -20,8 +20,8 @@
         <div class="footer-section">
           <h5>Customer Service</h5>
           <ul>
-            <li><a href="#shipping">Shipping Info</a></li>
-            <li><a href="#returns">Returns</a></li>
+            <li><router-link to="/shipping">Shipping Info</router-link></li>
+            <li><router-link to="/returns">Returns</router-link></li>
             <li><a href="#faq">FAQ</a></li>
             <li><a href="#privacy">Privacy Policy</a></li>
           </ul>
@@ -53,9 +53,9 @@ const currentYear = computed(() => new Date().getFullYear())
 @import '../assets/styles/variables.scss';
 
 .footer {
-  background-color: $primary-dark;
+  background-color: #2a2c30;
   color: white;
-  padding: $spacing-xl 0 $spacing-md;
+  padding: 50px 0 0;
   margin-top: $spacing-xl;
 }
 
@@ -75,14 +75,27 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-section {
-  h4, h5 {
+  h4 {
     color: white;
-    margin-bottom: $spacing-sm;
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+  }
+  
+  h5 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   p {
     color: rgba(255, 255, 255, 0.8);
-    font-size: $font-size-small;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 1px;
     line-height: 1.6;
   }
 
@@ -92,11 +105,14 @@ const currentYear = computed(() => new Date().getFullYear())
 
     li {
       margin-bottom: $spacing-xs;
+      line-height: 30px;
 
       a {
         color: rgba(255, 255, 255, 0.8);
         text-decoration: none;
-        font-size: $font-size-small;
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: $letter-spacing-wide;
         transition: color $transition-fast;
 
         &:hover {
@@ -108,6 +124,7 @@ const currentYear = computed(() => new Date().getFullYear())
 
   a {
     color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0;
     
     &:hover {
       color: white;
@@ -116,14 +133,23 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  padding-top: $spacing-md;
+  background: #fff;
   text-align: center;
+  padding: 25px;
+  margin: 0;
 
   p {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: $font-size-small;
+    color: $text-color;
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 0;
     margin: 0;
+    font-family: $font-family;
+  }
+  
+  a {
+    color: $primary-color;
+    letter-spacing: 0;
   }
 }
 </style>

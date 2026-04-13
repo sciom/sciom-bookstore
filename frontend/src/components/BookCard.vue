@@ -65,14 +65,14 @@ const addToCart = () => {
   border-radius: $border-radius-lg;
   overflow: hidden;
   box-shadow: $shadow-sm;
-  transition: all $transition-base;
+  transition: all 0.5s ease-in-out;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   height: 100%;
 
   &:hover {
-    box-shadow: $shadow-lg;
+    box-shadow: $shadow-md;
     transform: translateY(-4px);
   }
 }
@@ -109,14 +109,21 @@ const addToCart = () => {
 }
 
 .book-title {
-  font-size: 1.1rem;
+  font-size: 16px;
+  font-weight: 400;
   margin-bottom: $spacing-xs;
-  color: $text-color;
+  color: #555;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  letter-spacing: 0;
+  line-height: 1.4;
+  
+  &:hover {
+    color: $primary-color;
+  }
 }
 
 .book-author {

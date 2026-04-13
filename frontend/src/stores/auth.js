@@ -9,6 +9,7 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isAuthenticated = computed(() => !!accessToken.value)
   const isAdmin = computed(() => user.value?.role === 'admin')
+  const isOrderManager = computed(() => user.value?.role === 'order_manager' || user.value?.role === 'admin')
 
   async function login(email, password) {
     try {
@@ -73,6 +74,7 @@ export const useAuthStore = defineStore('auth', () => {
     user,
     isAuthenticated,
     isAdmin,
+    isOrderManager,
     login,
     register,
     logout,

@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 from datetime import datetime
 from bson import ObjectId
 from .user import Address
@@ -74,6 +74,9 @@ class OrderResponse(BaseModel):
     shipping_address: Address
     tracking_number: Optional[str] = None
     created_at: datetime
+    payment_client_secret: Optional[str] = None  # For Stripe
+    payment_approval_url: Optional[str] = None  # For PayPal
+    bank_details: Optional[Dict[str, Any]] = None  # For Bank Transfer
 
     class Config:
         from_attributes = True

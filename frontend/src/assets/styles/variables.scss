@@ -1,34 +1,44 @@
-// Color palette inspired by sciom.hr
-$primary-color: #2c5282;
-$primary-dark: #1a365d;
-$primary-light: #4a90c7;
+// Color palette from sciom.hr
+$primary-color: #71c55d;
+$primary-dark: #55b03f;
+$primary-light: #92d283;
+$primary-darker: #2e7d32;
 
-$secondary-color: #38b2ac;
+$secondary-color: #388e3c;
 $secondary-dark: #2c7a7b;
 
-$text-color: #2d3748;
-$text-light: #4a5568;
-$text-muted: #a0aec0;
+$text-color: #505050;
+$text-light: #626262;
+$text-muted: #777;
 
 $bg-color: #ffffff;
-$bg-light: #f7fafc;
+$bg-light: #f5fbf3;
 $bg-gray: #edf2f7;
 
 $border-color: #e2e8f0;
 $border-light: #cbd5e0;
 
-$success-color: #48bb78;
-$error-color: #f56565;
+$success-color: #71c55d;
+$error-color: #ed3c0d;
 $warning-color: #ed8936;
 
-// Typography
-$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$font-size-base: 16px;
-$font-size-small: 14px;
-$font-size-large: 18px;
+// Typography - SCIOM.hr uses Google Fonts
+$font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family-heading: 'Roboto', sans-serif;
+$font-family-brand: 'Philosopher', sans-serif;
+$font-size-base: 14px;
+$font-size-small: 12px;
+$font-size-medium: 13px;
+$font-size-large: 16px;
 
 $heading-font-weight: 600;
-$body-font-weight: 400;
+$body-font-weight: 300;
+$bold-font-weight: 700;
+
+// Letter spacing for SCIOM.hr style
+$letter-spacing-tight: 0.5px;
+$letter-spacing-base: 1px;
+$letter-spacing-wide: 2px;
 
 // Spacing
 $spacing-xs: 0.5rem;
@@ -41,13 +51,14 @@ $spacing-xl: 3rem;
 $max-width: 1200px;
 $header-height: 70px;
 
-// Border radius
+// Border radius - SCIOM.hr uses rounded buttons
 $border-radius: 4px;
 $border-radius-lg: 8px;
+$border-radius-round: 50px;
 
-// Shadows
-$shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+// Shadows - subtle like SCIOM.hr
+$shadow-sm: 0 0 4px 0 rgba(0, 0, 0, 0.19);
+$shadow-md: 0 0 35px rgba(0, 0, 0, 0.1);
 $shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
 // Transitions

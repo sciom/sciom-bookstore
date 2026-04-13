@@ -2,7 +2,7 @@
   <nav class="navbar">
     <div class="container navbar-content">
       <router-link to="/" class="navbar-brand">
-        <h2>SCIOM Bookstore</h2>
+        <h1>SCIOM Learning Center</h1>
       </router-link>
 
       <button class="navbar-toggle" @click="toggleMenu" v-if="isMobile">
@@ -14,6 +14,7 @@
       <div class="navbar-menu" :class="{ active: menuOpen }">
         <router-link to="/" class="navbar-link" @click="closeMenu">Home</router-link>
         <router-link to="/books" class="navbar-link" @click="closeMenu">Books</router-link>
+        <router-link to="/courses" class="navbar-link" @click="closeMenu">Courses</router-link>
         <router-link to="/blog" class="navbar-link" @click="closeMenu">Blog</router-link>
 
         <div class="navbar-right">
@@ -36,8 +37,14 @@
                 <router-link to="/orders" class="dropdown-item" @click="closeMenu">
                   Orders
                 </router-link>
+                <router-link to="/my-courses" class="dropdown-item" @click="closeMenu">
+                  My Courses
+                </router-link>
                 <router-link v-if="authStore.isAdmin" to="/admin" class="dropdown-item" @click="closeMenu">
                   Admin
+                </router-link>
+                <router-link v-if="authStore.isOrderManager" to="/order-processing" class="dropdown-item" @click="closeMenu">
+                  Order Processing
                 </router-link>
                 <button class="dropdown-item" @click="handleLogout">Logout</button>
               </div>
@@ -102,11 +109,12 @@ onUnmounted(() => {
 
 .navbar {
   background-color: $bg-color;
-  box-shadow: $shadow-sm;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.1);
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: $header-height;
+  padding: 20px 0;
+  transition: all 0.5s ease;
 }
 
 .navbar-content {
@@ -117,10 +125,13 @@ onUnmounted(() => {
 }
 
 .navbar-brand {
-  h2 {
-    color: $primary-color;
+  h1 {
+    color: $text-color;
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 28px;
+    font-family: $font-family-brand;
+    font-weight: 600;
+    letter-spacing: 1px;
   }
 }
 
@@ -151,7 +162,7 @@ onUnmounted(() => {
 
   @media (max-width: $breakpoint-mobile) {
     position: absolute;
-    top: $header-height;
+    top: 100%;
     left: 0;
     right: 0;
     background-color: $bg-color;
@@ -172,10 +183,13 @@ onUnmounted(() => {
 }
 
 .navbar-link {
-  color: $text-color;
-  font-weight: 500;
-  padding: $spacing-xs $spacing-sm;
-  transition: color $transition-fast;
+  color: #222;
+  font-family: $font-family-heading;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 10px 0 10px 30px;
+  transition: color 0.3s;
+  letter-spacing: 0;
 
   &:hover {
     color: $primary-color;
@@ -212,7 +226,7 @@ onUnmounted(() => {
   position: absolute;
   top: -5px;
   right: -5px;
-  background-color: $error-color;
+  background-color: $primary-color;
   color: white;
   font-size: 0.75rem;
   font-weight: bold;
@@ -227,14 +241,21 @@ onUnmounted(() => {
 
   &:hover .dropdown-menu {
     display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
   }
 }
 
 .dropdown-toggle {
   background: none;
-  color: $text-color;
-  font-weight: 500;
-  padding: $spacing-xs $spacing-sm;
+  color: #222;
+  font-family: $font-family-heading;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 10px 0 10px 30px;
+  letter-spacing: 0;
+  cursor: pointer;
 
   &:hover {
     color: $primary-color;
@@ -242,22 +263,43 @@ onUnmounted(() => {
 }
 
 .dropdown-menu {
-  display: none;
+  display: block;
+  opacity: 0;
+  visibility: hidden;
   position: absolute;
-  top: 100%;
+  top: calc(100% + 5px);
   right: 0;
   background-color: $bg-color;
-  box-shadow: $shadow-md;
+  box-shadow: 0px 0px 30px rgba(127, 137, 161, 0.25);
   border-radius: $border-radius;
-  min-width: 150px;
-  padding: $spacing-xs 0;
-  margin-top: $spacing-xs;
+  min-width: 200px;
+  padding: 10px 0;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+  
+  // Add padding to top to bridge the gap between button and menu
+  &::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: transparent;
+  }
 
   @media (max-width: $breakpoint-mobile) {
     position: static;
     box-shadow: none;
     display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
     margin-top: $spacing-sm;
+    
+    &::before {
+      display: none;
+    }
   }
 }
 
@@ -265,14 +307,17 @@ onUnmounted(() => {
   display: block;
   width: 100%;
   text-align: left;
-  padding: $spacing-xs $spacing-md;
-  color: $text-color;
+  padding: 10px 20px;
+  color: #222;
   background: none;
   border: none;
-  transition: background-color $transition-fast;
+  font-family: $font-family-heading;
+  font-size: 15px;
+  letter-spacing: 0;
+  transition: color 0.3s;
 
   &:hover {
-    background-color: $bg-gray;
+    color: $primary-color;
   }
 }
 </style>

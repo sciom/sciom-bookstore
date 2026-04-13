@@ -61,6 +61,18 @@ async def get_current_admin_user(
     return current_user
 
 
+async def get_current_order_manager_user(
+    current_user: dict = Depends(get_current_user)
+) -> dict:
+    """Get current authenticated order manager or admin user."""
+    if current_user.get("role") not in ["order_manager", "admin"]:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not enough permissions. Order management access required."
+        )
+    return current_user
+
+
 async def get_optional_current_user(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(security)
 ) -> Optional[dict]:

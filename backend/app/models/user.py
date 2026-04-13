@@ -45,7 +45,7 @@ class UserUpdate(BaseModel):
 
 class User(UserBase):
     id: Optional[PyObjectId] = Field(alias="_id", default=None)
-    role: str = "customer"  # customer or admin
+    role: str = "customer"  # customer, order_manager, or admin
     oauth_provider: Optional[str] = None
     oauth_id: Optional[str] = None
     address: Optional[Address] = None

@@ -11,23 +11,28 @@ body {
   font-size: $font-size-base;
   font-weight: $body-font-weight;
   color: $text-color;
-  background-color: $bg-light;
-  line-height: 1.6;
+  background-color: $bg-color;
+  line-height: 2;
+  letter-spacing: $letter-spacing-tight;
 }
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-heading;
   font-weight: $heading-font-weight;
   line-height: 1.2;
   margin-bottom: $spacing-sm;
-  color: $text-color;
+  color: #000;
+  letter-spacing: $letter-spacing-wide;
 }
 
 h1 {
   font-size: 2.5rem;
+  font-weight: 100;
 }
 
 h2 {
   font-size: 2rem;
+  font-weight: 100;
 }
 
 h3 {
@@ -35,11 +40,18 @@ h3 {
 }
 
 h4 {
-  font-size: 1.5rem;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-wide;
+  line-height: 2;
+  color: #000;
 }
 
 h5 {
-  font-size: 1.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: $text-light;
 }
 
 h6 {
@@ -48,16 +60,34 @@ h6 {
 
 p {
   margin-bottom: $spacing-sm;
+  color: $text-color;
+  font-size: $font-size-base;
+  font-weight: $body-font-weight;
+  letter-spacing: $letter-spacing-tight;
+  line-height: 2;
 }
 
 a {
   color: $primary-color;
   text-decoration: none;
+  letter-spacing: $letter-spacing-wide;
   transition: color $transition-fast;
 
   &:hover {
-    color: $primary-dark;
+    color: $primary-light;
   }
+}
+
+ul {
+  letter-spacing: $letter-spacing-base;
+}
+
+li {
+  color: $text-light;
+  font-size: $font-size-medium;
+  font-weight: 400;
+  letter-spacing: $letter-spacing-wide;
+  line-height: 30px;
 }
 
 button {
@@ -80,37 +110,44 @@ img {
   padding: 0 $spacing-md;
 }
 
-// Buttons
+// Buttons - SCIOM.hr style with rounded edges
 .btn {
-  padding: $spacing-xs $spacing-md;
-  border-radius: $border-radius;
-  font-size: $font-size-base;
-  font-weight: 500;
+  padding: 11px 36px;
+  border-radius: $border-radius-round;
+  font-size: 11px;
+  font-weight: 600;
   text-align: center;
   display: inline-block;
   transition: all $transition-fast;
   cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: $letter-spacing-base;
+  border: 2px solid $primary-color;
 
   &-primary {
     background-color: $primary-color;
     color: white;
+    border-color: $primary-color;
 
     &:hover {
       background-color: $primary-dark;
+      border-color: $primary-dark;
     }
   }
 
   &-secondary {
     background-color: $secondary-color;
     color: white;
+    border-color: $secondary-color;
 
     &:hover {
       background-color: $secondary-dark;
+      border-color: $secondary-dark;
     }
   }
 
   &-outline {
-    background-color: transparent;
+    background-color: white;
     border: 2px solid $primary-color;
     color: $primary-color;
 
@@ -121,13 +158,13 @@ img {
   }
 
   &-large {
-    padding: $spacing-sm $spacing-lg;
-    font-size: $font-size-large;
+    padding: 15px 40px;
+    font-size: $font-size-medium;
   }
 
   &-small {
-    padding: 0.25rem 0.75rem;
-    font-size: $font-size-small;
+    padding: 10px 24px;
+    font-size: 11px;
   }
 
   &:disabled {
@@ -136,13 +173,13 @@ img {
   }
 }
 
-// Cards
+// Cards - SCIOM.hr style
 .card {
   background-color: $bg-color;
   border-radius: $border-radius-lg;
   box-shadow: $shadow-sm;
   padding: $spacing-md;
-  transition: box-shadow $transition-base;
+  transition: box-shadow 0.5s ease-in-out;
 
   &:hover {
     box-shadow: $shadow-md;

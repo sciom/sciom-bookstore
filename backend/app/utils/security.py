@@ -1,6 +1,11 @@
 from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
+import warnings
+
+# Suppress bcrypt version warning from passlib
+warnings.filterwarnings("ignore", message=".*error reading bcrypt version.*")
+
 from passlib.context import CryptContext
 from ..config import settings
 
